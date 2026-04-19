@@ -1,23 +1,21 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
 
 function App() {
+  const [a, setA] = useState("");
+  const [b, setB] = useState("");
+  const [res, setRes] = useState(0);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h1>Calculator</h1>
+      <input placeholder="Enter A" onChange={(e) => setA(e.target.value)} />
+      <input placeholder="Enter B" onChange={(e) => setB(e.target.value)} />
+      <br /><br />
+      <button onClick={() => setRes(Number(a)+Number(b))}>Add</button>
+      <button onClick={() => setRes(Number(a)-Number(b))}>Sub</button>
+      <button onClick={() => setRes(Number(a)*Number(b))}>Mul</button>
+      <button onClick={() => setRes(Number(a)/Number(b))}>Div</button>
+      <h2>Result: {res}</h2>
     </div>
   );
 }
